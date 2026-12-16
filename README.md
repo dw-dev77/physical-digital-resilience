@@ -3,8 +3,9 @@
 *A modular security architecture for protecting critical access, maintaining recovery capability, and reducing dependency on individual components.*
 
 > **Status:** Personal implementation / architecture overview  
-> **Scope:** Personal security, identity protection, credential resilience, and recovery planning  
-> **Version:** 2.1
+> **Scope:** Personal security, identity protection, credential resilience, and recovery planning
+
+[![Latest Release](https://img.shields.io/github/v/release/dw-dev77/physical-digital-resilience?display_name=tag&style=for-the-badge)](https://github.com/dw-dev77/physical-digital-resilience/releases/latest)
 
 ## Overview
 
