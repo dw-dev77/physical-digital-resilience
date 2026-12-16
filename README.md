@@ -21,9 +21,16 @@ The design is organized into four functional layers:
 
 These layers represent functional security domains rather than a strictly linear hierarchy. They are connected through alternative recovery paths, with dependencies assessed according to individual failure scenarios.
 
-The primary design objective is **graceful degradation**: the loss or unavailability of an individual component should not automatically compromise the wider recovery capability.
+The primary design objective is *graceful degradation*, ensuring that the loss or unavailability of an individual component does not automatically compromise the wider recovery capability.
 
 The architecture emphasizes compartmentalization, alternative recovery paths, physical and digital redundancy, offline availability, and periodic verification.
+
+**The architecture is built around one principle:**
+
+*The loss of an individual component should not automatically result in the loss of the wider recovery environment.*
+
+By combining compartmentalization, physical and digital redundancy, alternative recovery paths, offline capabilities, and periodic verification, the architecture aims to maintain access to critical resources when normal access or recovery mechanisms become unavailable.
+
 
 ## Architecture
 
@@ -271,9 +278,3 @@ Unless otherwise stated, documentation and diagrams in this repository are distr
 See [LICENSE](LICENSE) for the license notice and official legal text. This applies to documentation and diagrams only; software or code added to the repository should have its licensing scope identified separately. Third-party materials remain subject to their respective licenses.
 
 ---
-
-**The architecture is built around one principle:**
-
-*The loss of an individual component should not automatically result in the loss of the wider recovery environment.*
-
-By combining compartmentalization, physical and digital redundancy, alternative recovery paths, offline capabilities, and periodic verification, the architecture aims to maintain access to critical resources when normal access or recovery mechanisms become unavailable.
