@@ -14,10 +14,10 @@ It applies the PACE (Primary, Alternate, Contingency, Emergency) operational pla
 
 The design is organized into four functional layers:
 
-1. **Routine Operations** – Everyday credentials, accounts, and digital services.
-2. **Critical Identity & Recovery** – Protected identity resources, authentication, and account-recovery capabilities.
-3. **Encrypted Recovery Storage** – Encrypted credential data, recovery records, and portable recovery resources.
-4. **Offline Physical Recovery** – Physical recovery material maintained independently of everyday digital infrastructure.
+1. **Routine Operations** - Everyday credentials, accounts, and digital services.
+2. **Critical Identity & Recovery** - Protected identity resources, authentication, and account-recovery capabilities.
+3. **Encrypted Recovery Storage** - Encrypted credential data, recovery records, and portable recovery resources.
+4. **Offline Physical Recovery** - Physical recovery material maintained independently of everyday digital infrastructure.
 
 These layers represent functional security domains rather than a strictly linear hierarchy. They are connected through alternative recovery paths, with dependencies assessed according to individual failure scenarios.
 
