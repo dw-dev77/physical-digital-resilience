@@ -1,60 +1,68 @@
-# PACE - Physical-Digital Security & Recovery Framework
+# Physical-Digital Resilience Architecture
 
-*A modular personal-security architecture for resilient access, recovery, and graceful degradation.*
+*A modular security architecture for protecting critical access, maintaining recovery capability, and reducing dependency on individual components.*
 
 > **Status:** Personal implementation / architecture overview  
-> **Scope:** Personal OPSEC, credential resilience, and recovery planning  
+> **Scope:** Personal security, identity protection, credential resilience, and recovery planning  
 > **Version:** 2.1
 
 ## Overview
 
-PACE (Primary, Alternate, Contingency, Emergency) is a modular framework for protecting access to critical digital identities, credentials, and recovery resources when devices, accounts, storage media, networks, or physical backups become unavailable.
+The Physical-Digital Resilience Architecture is a modular approach to protecting access to critical digital identities, credentials, and recovery resources.
 
-The architecture combines four functional tiers:
+It applies the PACE (Primary, Alternate, Contingency, Emergency) operational planning model to personal security and recovery planning. The architecture addresses scenarios involving device loss, account compromise, storage failure, service outages, and physical disruption.
 
-1. **Daily Operational Environment** - routine credentials and everyday services.
-2. **Master Identity Anchor** - protected identity and account-recovery control point.
-3. **Encrypted Portable Recovery Environment** - portable encrypted data and recovery tools.
-4. **Hardened Analog Recovery Layer** - physical recovery material maintained in separated locations.
+The design is organized into four functional layers:
 
-These tiers are functional domains connected through alternative recovery paths, rather than a strictly linear chain.
+1. **Routine Operations** – Everyday credentials, accounts, and digital services.
+2. **Critical Identity & Recovery** – Protected identity resources, authentication, and account-recovery capabilities.
+3. **Encrypted Recovery Storage** – Encrypted credential data, recovery records, and portable recovery resources.
+4. **Offline Physical Recovery** – Physical recovery material maintained independently of everyday digital infrastructure.
 
-The central design objective is **graceful degradation**: the loss of one component should not automatically result in the loss of the wider recovery environment.
+These layers represent functional security domains rather than a strictly linear hierarchy. They are connected through alternative recovery paths, with dependencies assessed according to individual failure scenarios.
+
+The primary design objective is **graceful degradation**: the loss or unavailability of an individual component should not automatically compromise the wider recovery capability.
+
+The architecture emphasizes compartmentalization, alternative recovery paths, physical and digital redundancy, offline availability, and periodic verification.
 
 ## Architecture
 
-### PACE roles and architectural tiers
+### PACE Model and Architectural Layers
 
-PACE roles describe recovery priorities, while the four tiers describe functional security domains. They are related but not interchangeable.
+The architecture applies the PACE (Primary, Alternate, Contingency, Emergency) model to recovery planning.
+
+PACE defines operational priorities and alternative courses of action, while the four architectural layers represent the functional components supporting security and recovery.
+
+The two concepts are related but distinct:
 
 - **Primary:** Normal route for accessing a resource or performing an operation.
 - **Alternate:** Separate route available when the primary route is unavailable.
 - **Contingency:** Recovery capability used when normal and alternate operations cannot continue.
 - **Emergency:** Last-resort capability intended to preserve essential access under severe disruption.
 
-A tier may support multiple PACE roles depending on the resource and failure scenario. Recovery paths should be assessed against their actual dependencies rather than assumed to be independent.
+A single architectural layer may support multiple PACE roles depending on the resource and failure scenario. Recovery paths must be evaluated against their actual dependencies rather than assumed to be independent.
 
 ### Architecture diagram
 
-The diagram illustrates conceptual relationships between the four tiers. Arrows represent potential recovery or support paths, not guaranteed functionality.
+The diagram illustrates conceptual relationships between the four layers. Arrows represent potential recovery or support paths, not guaranteed functionality.
 
 ```mermaid
 flowchart TB
-    subgraph OPS["Tier 1 - Daily Operations"]
+    subgraph OPS["Layer 1 - Routine Operations"]
         T1["Routine credentials<br/>Everyday access"]
     end
 
-    subgraph ID["Tier 2 - Master Identity"]
+    subgraph ID["Layer 2 - Critical Identity & Recovery"]
         T2["Critical identity<br/>Authentication and account recovery"]
     end
 
-    subgraph REC["Tier 3 - Encrypted Recovery"]
+    subgraph REC["Layer 3 - Encrypted Recovery Storage"]
         T3["Encrypted credential data<br/>Portable recovery tools"]
     end
 
-    subgraph PHY["Tier 4 - Analog Recovery"]
+    subgraph PHY["Layer 4 - Offline Physical Recovery"]
         T4A["Primary physical cache"]
-        T4B["Geographically separated<br/>secondary physical cache"]
+        T4B["Secondary physical cache"]
     end
 
     T1 -. critical-account recovery .-> T2
@@ -66,7 +74,7 @@ flowchart TB
     T4B -. restore or reconstruct data .-> T3
 ```
 
-The diagram presents illustrative relationships. Actual recovery capabilities depend on the implementation, service-provider options, and shared dependencies. A connection between two tiers does not establish an independent recovery path.
+The diagram presents illustrative relationships. Actual recovery capabilities depend on the implementation, service-provider options, and shared dependencies. A connection between two layers does not establish an independent recovery path.
 
 ## Design Principles
 
@@ -79,65 +87,69 @@ The diagram presents illustrative relationships. Actual recovery capabilities de
 - **Maintainability:** Use periodic checks and recovery exercises to identify failures.
 - **Least disclosure:** Document architecture without exposing private recovery secrets or sensitive implementation details.
 
-## Architectural Tiers
+## Architectural Layers
 
-### Tier 1 - Daily Operational Environment
+### Layer 1 - Routine Operations
 
-**Purpose:** Isolate routine digital activity from critical recovery infrastructure.
-
-Typical scope:
-- Routine and lower-criticality service credentials.
-- Localized encrypted credential records.
-- Everyday operational resources.
-
-**Design objective:** Compromise of a routine account should not automatically expose the critical recovery environment.
-
-### Tier 2 - Master Identity Anchor
-
-**Purpose:** Provide a protected identity and recovery control point for critical digital assets.
+**Purpose:** Separate everyday digital activity from critical identity and recovery resources.
 
 Typical scope:
-- Primary vault and critical-account recovery.
-- High-value administrative, financial, or domain-related accounts.
-- Authentication and recovery options for essential services.
+- Routine service credentials and accounts.
+- Everyday digital services and operational resources.
+- Locally maintained encrypted credential records.
 
-Possible controls include hardware-backed authentication (FIDO2/WebAuthn or compatible U2F implementations), strong credentials, authenticator-specific PINs, and periodic account-recovery reviews.
+**Design objective:** Limit the impact of routine account compromise by separating everyday access from critical recovery infrastructure.
 
-The master identity anchor is a protected control point, **not the only recovery path**. Alternatives should remain available without depending exclusively on this account.
+### Layer 2 - Critical Identity & Recovery
 
-### Tier 3 - Encrypted Portable Recovery Environment
+**Purpose:** Protect critical digital identities and maintain access to essential account-recovery capabilities.
 
-**Purpose:** Provide portable access to encrypted credentials and recovery tools.
+Typical scope:
+- Primary credential vault and critical-account recovery.
+- Administrative, financial, and other high-criticality accounts.
+- Authentication methods and recovery options for essential services.
+
+Possible controls include hardware-backed authentication (FIDO2/WebAuthn or compatible U2F implementations), strong credentials, authenticator-specific PINs, and periodic recovery reviews.
+
+This layer provides a protected identity and recovery control point. Alternative recovery paths are maintained to reduce dependency on any single account or authentication mechanism.
+
+### Layer 3 - Encrypted Recovery Storage
+
+**Purpose:** Maintain portable access to encrypted credentials, recovery records, and supporting tools.
 
 Possible implementation choices:
-- Encrypted credential databases or containers.
+- Encrypted credential databases and storage containers.
 - Authenticated encryption such as AES-256 or ChaCha20-Poly1305 through reputable implementations.
 - Argon2id for password-based key derivation.
-- Portable tools that minimize installation requirements and plaintext persistence.
+- Portable recovery tools that minimize installation requirements and unnecessary plaintext persistence.
 
-Portable execution and reduced host modification do not make an untrusted system safe. A compromised operating system may capture input or access plaintext after decryption.
+Portable execution and reduced host modification do not establish trust in an untrusted system. A compromised operating system may capture input or access decrypted data.
 
-### Tier 4 - Hardened Analog Recovery Layer
+### Layer 4 - Offline Physical Recovery
 
-**Purpose:** Preserve recovery information when digital devices, accounts, or infrastructure are unavailable.
+**Purpose:** Preserve essential recovery information independently of digital devices, accounts, and network availability.
 
 Possible implementation choices:
-- Durable physical substrates and protective storage.
-- Private obfuscation methods.
-- Primary and geographically separated secondary physical caches.
+- Durable physical storage media and protective enclosures.
+- Physical recovery records.
+- Primary and geographically separated secondary storage locations.
 - Periodic legibility, integrity, and storage-condition checks.
 
-The specific personal obfuscation mechanism is intentionally excluded from public documentation. Concealment and obfuscation do not guarantee protection against inspection or coercion.
+Specific implementation details and private information-handling methods are excluded from public documentation. Physical separation and concealment do not guarantee protection against inspection, damage, or coercion.
 
 ## Recovery Model
 
-The framework is designed to preserve useful recovery capabilities when individual components become unavailable.
+The architecture is designed to maintain recovery capability when individual components, accounts, devices, or supporting services become unavailable.
+
+Recovery planning considers both the availability of individual resources and the dependencies between them.
+
+The following scenarios illustrate intended recovery approaches rather than guaranteed outcomes. Actual recovery depends on the selected implementation, available recovery mechanisms, and the independence of remaining resources.
 
 | Failure Scenario | Intended Recovery Approach |
 |---|---|
 | Primary physical cache lost or damaged | Use a separated secondary cache, if available and current. |
 | Critical account inaccessible | Use another supported recovery route. |
-| Master identity anchor unavailable | Use resources that do not depend exclusively on it. |
+| Critical identity and recovery unavailable | Use resources that do not depend exclusively on it. |
 | Encrypted database unreadable | Restore from an independently maintained copy. |
 | Network or provider outage | Use available offline resources. |
 | Portable storage device lost | Reconstruct from an independent recovery source. |
@@ -159,14 +171,16 @@ These are design objectives, not universal guarantees. Service-provider recovery
 
 ## Testing and Verification
 
-Recovery capability should be evaluated through controlled exercises rather than assumed from the presence of backups or alternative components.
+Recovery capabilities should be evaluated through controlled exercises rather than inferred from the presence of backups, alternative authentication methods, or redundant components.
+
+Testing focuses on identifying unavailable dependencies, verifying recovery procedures, and determining whether alternative resources remain usable under defined failure scenarios.
 
 Illustrative test scenarios include:
 
 | Test | Objective |
 |---|---|
 | Primary-source loss | Verify recovery without the normal recovery source. |
-| Identity-anchor unavailability | Establish whether critical resources remain recoverable. |
+| Critical identity and recovery unavailability | Establish whether critical resources remain recoverable. |
 | Encrypted-data recovery | Verify restoration from an independent copy. |
 | Offline operation | Identify which essential operations remain possible without connectivity. |
 | Physical-cache availability | Verify that alternate physical material remains accessible and usable. |
@@ -193,7 +207,9 @@ A successful test demonstrates the tested capability under the conditions exerci
 
 ## Threat Model and Limitations
 
-PACE primarily addresses personal-security risks such as account loss, device loss, storage failure, provider outages, and localized physical damage.
+The architecture primarily addresses personal-security risks involving account compromise or loss, device loss, storage failure, service-provider outages, and localized physical disruption.
+
+It emphasizes reducing single points of failure, limiting the impact of individual compromises, and maintaining alternative recovery capabilities.
 
 | Threat | Intended Mitigation | Remaining Limitation |
 |---|---|---|
@@ -203,10 +219,10 @@ PACE primarily addresses personal-security risks such as account loss, device lo
 | Network outage | Offline recovery resources | Some provider operations still require connectivity. |
 | Storage degradation | Integrity checks and independent copies | Failures may occur between checks. |
 | Provider account loss | Alternative recovery resources | Provider-specific recovery policies still apply. |
-| Master account compromise | Independent recovery paths | Shared dependencies must be identified and tested. |
+| Critical account compromise | Independent recovery paths | Shared dependencies must be identified and tested. |
 | Physical inspection or coercion | Limited disclosure and private obfuscation | No concealment method guarantees protection in every scenario. |
 
-PACE does not claim to eliminate all risks or provide certified protection against every hostile environment.
+The architecture does not claim to eliminate all risks or provide certified protection against every hostile environment.
 
 ## Maintenance
 
@@ -223,17 +239,17 @@ Suggested activities:
 
 ## Scalability and Extensibility
 
-PACE is designed to accommodate changes without requiring a complete architectural redesign.
+The architecture is designed to accommodate changes in authentication methods, storage technologies, and recovery requirements without requiring a complete redesign.
 
 Possible extensions include:
 
-- Alternative authentication devices and recovery methods.
-- Additional encrypted storage and offline resources.
-- Enhanced physical protection and geographically separated recovery material.
+- Additional authentication devices and recovery methods.
+- Independent encrypted storage and offline recovery resources.
+- Additional physical recovery locations.
 - Multi-user adaptations using role separation, multiple custodians, or threshold-based recovery mechanisms such as Shamir's Secret Sharing.
 - Cryptographic component replacement as requirements and supported implementations evolve.
 
-Any modification should preserve data recoverability and trigger re-evaluation of affected recovery paths. Cryptographic agility alone does not establish post-quantum readiness.
+Modifications should preserve data recoverability and trigger re-evaluation of affected recovery paths. Cryptographic agility alone does not establish post-quantum readiness.
 
 ## Security and Disclosure
 
@@ -256,8 +272,8 @@ See [LICENSE](LICENSE) for the license notice and official legal text. This appl
 
 ---
 
-**PACE is built around one principle:**
+**The architecture is built around one principle:**
 
 *The loss of an individual component should not automatically result in the loss of the wider recovery environment.*
 
-By combining compartmentalization, physical-digital redundancy, alternative recovery paths, offline capability, and periodic verification, the framework aims to preserve access to critical resources when the primary route fails.
+By combining compartmentalization, physical and digital redundancy, alternative recovery paths, offline capabilities, and periodic verification, the architecture aims to maintain access to critical resources when normal access or recovery mechanisms become unavailable.
