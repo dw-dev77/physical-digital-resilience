@@ -2,8 +2,8 @@
 
 *A modular security architecture for protecting critical access, maintaining recovery capability, and reducing dependency on individual components.*
 
-![Status](https://img.shields.io/badge/Status-Personal%20Implementation-blue?style=for-the-badge)
-![Scope](https://img.shields.io/badge/Scope-Security%20%26%20Recovery-555?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Personal%20Implementation-007EC6?style=for-the-badge)
+![Scope](https://img.shields.io/badge/Scope-Security%20%26%20Recovery-7057A3?style=for-the-badge)
 [![Latest Release](https://img.shields.io/github/v/release/dw-dev77/physical-digital-resilience?display_name=tag&style=for-the-badge)](https://github.com/dw-dev77/physical-digital-resilience/releases/latest)
 
 ## Overview
